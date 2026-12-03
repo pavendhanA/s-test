@@ -1,0 +1,43 @@
+Handle JavaScript alert, confirm, and prompt pop-ups
+
+package demo;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Ragav {
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://the-internet.herokuapp.com/javascript_alerts");
+
+        // Alert
+        driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
+
+        Alert alert = driver.switchTo().alert();
+        alert.accept();
+
+        System.out.println("Alert Accepted");
+
+        // Confirm
+        driver.findElement(By.xpath("//button[text()='Click for JS Confirm']")).click();
+
+        driver.switchTo().alert().accept();
+
+        System.out.println("Confirm Accepted");
+
+        // Prompt
+        driver.findElement(By.xpath("//button[text()='Click for JS Prompt']")).click();
+
+        Alert prompt = driver.switchTo().alert();
+        prompt.sendKeys("Hello Selenium");
+        prompt.accept();
+
+        System.out.println("Prompt Accepted");
+
+        driver.quit();
+    }
+}
