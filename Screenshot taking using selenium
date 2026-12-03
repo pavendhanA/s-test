@@ -1,0 +1,43 @@
+Screenshot taking using selenium:
+
+package Sample1;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class screenshot {
+
+    public static void main(String[] args) {
+        try {
+            WebDriver driver = new ChromeDriver();
+            driver.get("https://www.google.com");
+
+            // Open a blank new tab using JavaScript
+            ((JavascriptExecutor) driver).executeScript("window.open('about:blank','_blank');");
+
+            // Switch to the newly opened tab (index 1)
+            ArrayList<String> tabs = new ArrayList<>(driver.getWindowHandles());
+            driver.switchTo().window(tabs.get(1));
+
+            // Take screenshot
+            TakesScreenshot ts = (TakesScreenshot) driver;
+            File src = ts.getScreenshotAs(OutputType.FILE);
+
+            File dest = new File("C:\\Users\\Public\\Pictures\\newtab_screenshot.png");
+            Files.copy(src.toPath(), dest.toPath());
+
+            System.out.println("Screenshot saved successfully at: " + dest.getAbsolutePath());
+
+            driver.quit();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
