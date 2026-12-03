@@ -1,0 +1,40 @@
+Automate checkbox and radio button selection
+
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Practical42 {
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        // Checkbox selection
+        driver.get("https://the-internet.herokuapp.com/checkboxes");
+
+        WebElement checkbox = driver.findElements(
+            By.xpath("//input[@type='checkbox']")
+        ).get(0);
+
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+
+        System.out.println("Checkbox Selected");
+
+        // Radio button selection
+        driver.get("https://demoqa.com/radio-button");
+
+        WebElement radio = driver.findElement(
+            By.xpath("//label[@for='yesRadio']")
+        );
+
+        radio.click();
+
+        System.out.println("Radio Button Selected");
+
+        driver.quit();
+    }
+}
